@@ -34,6 +34,42 @@ That experiment became Relay, a read-only GitHub CLI extension I started over th
 
 ---
 
+## Try Relay
+
+Relay is now public and MIT-licensed: [source code](https://github.com/iamjaekim/gh-relay) and [v0.2.1 release](https://github.com/iamjaekim/gh-relay/releases/tag/v0.2.1).
+
+You need Git, [GitHub CLI](https://cli.github.com/) 2.x, and a GitHub CLI login that can read the repository you want to inspect. If you have not signed in yet, run `gh auth login`.
+
+Install the extension:
+
+```sh
+gh extension install iamjaekim/gh-relay
+gh relay --version
+```
+
+Then, from a local checkout of a GitHub repository that uses GitHub Actions:
+
+```sh
+gh relay
+```
+
+For a quick text summary or structured output for a coding agent:
+
+```sh
+gh relay --brief
+gh relay --json
+```
+
+If Relay is already installed, update it with:
+
+```sh
+gh extension upgrade relay
+```
+
+Release binaries are available for macOS and Linux, on both arm64 and amd64. Linux amd64 installation and execution have been verified. The macOS builds are cross-compiled and not notarized; native Mac testing is still pending.
+
+---
+
 ## The First Screen Has One Job
 
 Relay starts with the current Git checkout. It looks for GitHub Actions runs associated with the exact commit at `HEAD`, then brings the failed job, step, and a useful log line forward.
@@ -110,10 +146,10 @@ The terminal UI now shows the attribution result alongside the failure. When a c
 
 ## Where It Is Now
 
-I have shipped an internal v0.2 release with the terminal UI, log search, attribution, and structured output. The repository is still private, so it is not available for general installation or feedback yet. Linux installation has been checked; I have not yet verified the release running natively on my Mac.
+As of December 3, 2026, Relay is public at v0.2.1, with the terminal UI, log search, attribution, and structured output. The public repository starts with a clean history and synthetic example fixtures. The release includes four binaries and a SHA-256 checksum file; anonymous downloads and a fresh Linux amd64 extension install have been verified.
 
 I am still learning where a failure-first interface helps and where the tool should simply admit it does not know. My working rule is simple:
 
 > Show the evidence quickly. Be just as clear about what the evidence cannot prove.
 
-If this becomes useful beyond my own projects, I will share what worked, what did not, and how the interface changes after more real-world use.
+If you try it, I would like to hear where it saves you clicks and where it picks the wrong evidence. You can [open an issue](https://github.com/iamjaekim/gh-relay/issues). Please redact secrets and private repository details before sharing logs.
